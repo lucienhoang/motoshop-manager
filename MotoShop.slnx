@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="MotoShop.BLL/MotoShop.BLL.csproj" />
+  <Project Path="MotoShop.DAL/MotoShop.DAL.csproj" />
+  <Project Path="MotoShop.DTO/MotoShop.DTO.csproj" />
+  <Project Path="MotoShop.GUI/MotoShop.GUI.csproj" />
+</Solution>
