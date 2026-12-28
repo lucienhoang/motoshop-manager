@@ -37,7 +37,7 @@ namespace MotoShop.DAL.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<decimal>("Price")
+                    b.Property<decimal>("SuggestedPrice")
                         .HasPrecision(18)
                         .HasColumnType("decimal(18,0)");
 
@@ -47,6 +47,72 @@ namespace MotoShop.DAL.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("CatalogItems");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            IsActive = true,
+                            Name = "Nhớt máy",
+                            SuggestedPrice = 120000m,
+                            Type = 0
+                        },
+                        new
+                        {
+                            Id = 2,
+                            IsActive = true,
+                            Name = "Bugi",
+                            SuggestedPrice = 40000m,
+                            Type = 0
+                        },
+                        new
+                        {
+                            Id = 3,
+                            IsActive = true,
+                            Name = "Má phanh",
+                            SuggestedPrice = 80000m,
+                            Type = 0
+                        },
+                        new
+                        {
+                            Id = 4,
+                            IsActive = true,
+                            Name = "Ruột xe",
+                            SuggestedPrice = 70000m,
+                            Type = 0
+                        },
+                        new
+                        {
+                            Id = 5,
+                            IsActive = true,
+                            Name = "Bình ắc quy",
+                            SuggestedPrice = 350000m,
+                            Type = 0
+                        },
+                        new
+                        {
+                            Id = 6,
+                            IsActive = true,
+                            Name = "Công thay nhớt",
+                            SuggestedPrice = 20000m,
+                            Type = 1
+                        },
+                        new
+                        {
+                            Id = 7,
+                            IsActive = true,
+                            Name = "Công vá ruột",
+                            SuggestedPrice = 30000m,
+                            Type = 1
+                        },
+                        new
+                        {
+                            Id = 8,
+                            IsActive = true,
+                            Name = "Công bảo dưỡng",
+                            SuggestedPrice = 150000m,
+                            Type = 1
+                        });
                 });
 
             modelBuilder.Entity("MotoShop.DTO.Invoice", b =>
