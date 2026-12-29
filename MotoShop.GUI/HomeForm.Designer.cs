@@ -101,6 +101,7 @@ partial class HomeForm
         Name = "HomeForm";
         StartPosition = FormStartPosition.CenterScreen;
         Text = "MotoShop Manager";
+        Load += HomeForm_Load;
         ResumeLayout(false);
         PerformLayout();
     }

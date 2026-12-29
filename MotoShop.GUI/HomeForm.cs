@@ -29,4 +29,9 @@ public partial class HomeForm : Form
             screen.ShowDialog(this);
         }
     }
+
+    private void HomeForm_Load(object sender, EventArgs e)
+    {
+
+    }
 }

@@ -29,34 +29,201 @@
         private void InitializeComponent()
         {
             btnBack = new Button();
+            label1 = new Label();
+            textBox1 = new TextBox();
+            label2 = new Label();
+            txtCustomer = new TextBox();
+            label3 = new Label();
+            txtItemName = new TextBox();
+            label4 = new Label();
+            numQuantity = new NumericUpDown();
+            label5 = new Label();
+            numPrice = new NumericUpDown();
+            btnAddLine = new Button();
+            dgvLines = new DataGridView();
+            btnRemoveLine = new Button();
+            ((System.ComponentModel.ISupportInitialize)numQuantity).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)numPrice).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvLines).BeginInit();
             SuspendLayout();
             // 
             // btnBack
             // 
             btnBack.DialogResult = DialogResult.Cancel;
-            btnBack.Location = new Point(0, 0);
+            btnBack.Location = new Point(720, 530);
+            btnBack.Margin = new Padding(4);
             btnBack.Name = "btnBack";
-            btnBack.Size = new Size(94, 29);
+            btnBack.Size = new Size(160, 50);
             btnBack.TabIndex = 0;
             btnBack.Text = "Quay lại";
             btnBack.UseVisualStyleBackColor = true;
+            btnBack.Click += btnBack_Click;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(20, 20);
+            label1.Name = "label1";
+            label1.Size = new Size(74, 28);
+            label1.TabIndex = 1;
+            label1.Text = "Biển số";
+            // 
+            // textBox1
+            // 
+            textBox1.Location = new Point(20, 50);
+            textBox1.Name = "textBox1";
+            textBox1.Size = new Size(200, 34);
+            textBox1.TabIndex = 2;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Location = new Point(240, 20);
+            label2.Name = "label2";
+            label2.Size = new Size(97, 28);
+            label2.TabIndex = 3;
+            label2.Text = "Tên khách";
+            // 
+            // txtCustomer
+            // 
+            txtCustomer.Location = new Point(240, 50);
+            txtCustomer.Name = "txtCustomer";
+            txtCustomer.Size = new Size(300, 34);
+            txtCustomer.TabIndex = 4;
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Location = new Point(20, 100);
+            label3.Name = "label3";
+            label3.Size = new Size(188, 28);
+            label3.TabIndex = 5;
+            label3.Text = "Tên phụ tùng / công";
+            // 
+            // txtItemName
+            // 
+            txtItemName.Location = new Point(20, 130);
+            txtItemName.Name = "txtItemName";
+            txtItemName.Size = new Size(320, 34);
+            txtItemName.TabIndex = 6;
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Location = new Point(360, 100);
+            label4.Name = "label4";
+            label4.Size = new Size(92, 28);
+            label4.TabIndex = 7;
+            label4.Text = "Số lượng";
+            // 
+            // numQuantity
+            // 
+            numQuantity.Location = new Point(360, 130);
+            numQuantity.Maximum = new decimal(new int[] { 1000, 0, 0, 0 });
+            numQuantity.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            numQuantity.Name = "numQuantity";
+            numQuantity.Size = new Size(100, 34);
+            numQuantity.TabIndex = 8;
+            numQuantity.Value = new decimal(new int[] { 1, 0, 0, 0 });
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Location = new Point(480, 100);
+            label5.Name = "label5";
+            label5.Size = new Size(110, 28);
+            label5.TabIndex = 9;
+            label5.Text = "Đơn giá (đ)";
+            // 
+            // numPrice
+            // 
+            numPrice.Increment = new decimal(new int[] { 1000, 0, 0, 0 });
+            numPrice.Location = new Point(480, 130);
+            numPrice.Maximum = new decimal(new int[] { 100000000, 0, 0, 0 });
+            numPrice.Name = "numPrice";
+            numPrice.Size = new Size(180, 34);
+            numPrice.TabIndex = 10;
+            numPrice.ThousandsSeparator = true;
+            numPrice.Value = new decimal(new int[] { 1000, 0, 0, 0 });
+            // 
+            // btnAddLine
+            // 
+            btnAddLine.Location = new Point(680, 122);
+            btnAddLine.Name = "btnAddLine";
+            btnAddLine.Size = new Size(200, 45);
+            btnAddLine.TabIndex = 11;
+            btnAddLine.Text = "Thêm dòng";
+            btnAddLine.UseVisualStyleBackColor = true;
+            btnAddLine.Click += button1_Click;
+            // 
+            // dgvLines
+            // 
+            dgvLines.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvLines.Location = new Point(20, 190);
+            dgvLines.Name = "dgvLines";
+            dgvLines.RowHeadersWidth = 51;
+            dgvLines.Size = new Size(860, 320);
+            dgvLines.TabIndex = 12;
+            // 
+            // btnRemoveLine
+            // 
+            btnRemoveLine.Location = new Point(20, 530);
+            btnRemoveLine.Name = "btnRemoveLine";
+            btnRemoveLine.Size = new Size(160, 50);
+            btnRemoveLine.TabIndex = 13;
+            btnRemoveLine.Text = "Xóa dòng";
+            btnRemoveLine.UseVisualStyleBackColor = true;
+            btnRemoveLine.Click += btnRemoveLine_Click;
             // 
             // NewInvoiceForm
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AcceptButton = btnAddLine;
+            AutoScaleDimensions = new SizeF(11F, 28F);
             AutoScaleMode = AutoScaleMode.Font;
             CancelButton = btnBack;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(1238, 840);
+            Controls.Add(btnRemoveLine);
+            Controls.Add(dgvLines);
+            Controls.Add(btnAddLine);
+            Controls.Add(numPrice);
+            Controls.Add(label5);
+            Controls.Add(numQuantity);
+            Controls.Add(label4);
+            Controls.Add(txtItemName);
+            Controls.Add(label3);
+            Controls.Add(txtCustomer);
+            Controls.Add(label2);
+            Controls.Add(textBox1);
+            Controls.Add(label1);
             Controls.Add(btnBack);
+            Font = new Font("Segoe UI", 12F);
+            Margin = new Padding(4);
             Name = "NewInvoiceForm";
             StartPosition = FormStartPosition.CenterParent;
             Text = "NewInvoiceForm";
             Load += NewInvoiceForm_Load;
+            ((System.ComponentModel.ISupportInitialize)numQuantity).EndInit();
+            ((System.ComponentModel.ISupportInitialize)numPrice).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvLines).EndInit();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
 
         private Button btnBack;
+        private Label label1;
+        private TextBox textBox1;
+        private Label label2;
+        private TextBox txtCustomer;
+        private Label label3;
+        private TextBox txtItemName;
+        private Label label4;
+        private NumericUpDown numQuantity;
+        private Label label5;
+        private NumericUpDown numPrice;
+        private Button btnAddLine;
+        private DataGridView dgvLines;
+        private Button btnRemoveLine;
     }
 }
