@@ -9,6 +9,6 @@ static class Program
     static void Main()
     {
         ApplicationConfiguration.Initialize(); // Thiết lập giao diện mặc định
-        Application.Run(new Form1()); // Mở cửa sổ và giữ app chạy đến khi đóng cửa sổ
+        Application.Run(new HomeForm()); // Mở cửa sổ và giữ app chạy đến khi đóng cửa sổ
     }    
 }
