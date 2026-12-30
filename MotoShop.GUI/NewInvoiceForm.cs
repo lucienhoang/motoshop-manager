@@ -105,5 +105,46 @@ namespace MotoShop.GUI
         {
 
         }
+
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            var invoice = new Invoice
+            {
+                PlateNumber = txtPlate.Text.Trim().ToUpper(),
+                CustomerName = txtCustomer.Text.Trim(),
+                Lines = _lines.ToList()
+            };
+
+            try
+            {
+                string? error = new InvoiceService().Save(invoice);
+                if (error != null)
+                {
+                    MessageBox.Show(error);
+                    return;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Không lưu được hóa đơn: " + ex.Message);
+                return;
+            }
+
+            MessageBox.Show($"Đã lưu hóa đơn số {invoice.Id}.");
+            txtPlate.Clear();
+            txtCustomer.Clear();
+            _lines.Clear();
+            txtPlate.Focus();
+        }
+
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData == Keys.F9)
+            {
+                btnSave.PerformClick();
+                return true;
+            }
+            return base.ProcessCmdKey(ref msg, keyData);
+        }
     }
 }

@@ -30,7 +30,7 @@
         {
             btnBack = new Button();
             label1 = new Label();
-            textBox1 = new TextBox();
+            txtPlate = new TextBox();
             label2 = new Label();
             txtCustomer = new TextBox();
             label3 = new Label();
@@ -44,6 +44,7 @@
             btnRemoveLine = new Button();
             lblTotal = new Label();
             lblTotalWords = new Label();
+            btnSave = new Button();
             ((System.ComponentModel.ISupportInitialize)numQuantity).BeginInit();
             ((System.ComponentModel.ISupportInitialize)numPrice).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvLines).BeginInit();
@@ -70,12 +71,12 @@
             label1.TabIndex = 1;
             label1.Text = "Biển số";
             // 
-            // textBox1
+            // txtPlate
             // 
-            textBox1.Location = new Point(20, 50);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(200, 29);
-            textBox1.TabIndex = 2;
+            txtPlate.Location = new Point(20, 50);
+            txtPlate.Name = "txtPlate";
+            txtPlate.Size = new Size(200, 29);
+            txtPlate.TabIndex = 2;
             // 
             // label2
             // 
@@ -196,6 +197,17 @@
             lblTotalWords.TabIndex = 15;
             lblTotalWords.Click += lblTotalWords_Click;
             // 
+            // btnSave
+            // 
+            btnSave.Location = new Point(500, 530);
+            btnSave.Margin = new Padding(4);
+            btnSave.Name = "btnSave";
+            btnSave.Size = new Size(160, 50);
+            btnSave.TabIndex = 16;
+            btnSave.Text = "Lưu";
+            btnSave.UseVisualStyleBackColor = true;
+            btnSave.Click += btnSave_Click;
+            // 
             // NewInvoiceForm
             // 
             AcceptButton = btnAddLine;
@@ -203,6 +215,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             CancelButton = btnBack;
             ClientSize = new Size(1238, 840);
+            Controls.Add(btnSave);
             Controls.Add(lblTotalWords);
             Controls.Add(lblTotal);
             Controls.Add(btnRemoveLine);
@@ -216,14 +229,14 @@
             Controls.Add(label3);
             Controls.Add(txtCustomer);
             Controls.Add(label2);
-            Controls.Add(textBox1);
+            Controls.Add(txtPlate);
             Controls.Add(label1);
             Controls.Add(btnBack);
             Font = new Font("Segoe UI", 12F);
             Margin = new Padding(4);
             Name = "NewInvoiceForm";
             StartPosition = FormStartPosition.CenterParent;
-            Text = "NewInvoiceForm";
+            Text = "Tạo hóa đơn";
             Load += NewInvoiceForm_Load;
             ((System.ComponentModel.ISupportInitialize)numQuantity).EndInit();
             ((System.ComponentModel.ISupportInitialize)numPrice).EndInit();
@@ -236,7 +249,7 @@
 
         private Button btnBack;
         private Label label1;
-        private TextBox textBox1;
+        private TextBox txtPlate;
         private Label label2;
         private TextBox txtCustomer;
         private Label label3;
@@ -250,5 +263,6 @@
         private Button btnRemoveLine;
         private Label lblTotal;
         private Label lblTotalWords;
+        private Button btnSave;
     }
 }
