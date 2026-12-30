@@ -15,12 +15,15 @@ namespace MotoShop.GUI
     {
 
         private readonly BindingList<InvoiceLine> _lines = new();
+        private List<CatalogItem> _catalog = new();
+        private CatalogItem? _selectedItem;
         public NewInvoiceForm()
         {
             InitializeComponent();
             SetupGrid();
             _lines.ListChanged += (_, _) => UpdateTotal();
             UpdateTotal();
+            SetupCatalog();
         }
 
         private void SetupGrid()
@@ -54,7 +57,7 @@ namespace MotoShop.GUI
 
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void ButtonAddLine_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(txtItemName.Text))
             {
@@ -65,6 +68,7 @@ namespace MotoShop.GUI
 
             _lines.Add(new InvoiceLine
             {
+                CatalogItemId = _selectedItem?.Id,
                 ItemName = txtItemName.Text.Trim(),
                 Quantity = (int)numQuantity.Value,
                 UnitPrice = numPrice.Value
@@ -145,6 +149,39 @@ namespace MotoShop.GUI
                 return true;
             }
             return base.ProcessCmdKey(ref msg, keyData);
+        }
+
+        private void SetupCatalog()
+        {
+            try
+            {
+                _catalog = new CatalogService().GetActive();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Không tải được danh mục: " + ex.Message);
+            }
+
+            var names = new AutoCompleteStringCollection();
+            names.AddRange(_catalog.Select(item => item.Name).ToArray());
+
+            txtItemName.AutoCompleteCustomSource = names;
+            txtItemName.AutoCompleteSource = AutoCompleteSource.CustomSource;
+            txtItemName.AutoCompleteMode = AutoCompleteMode.Suggest;
+            txtItemName.TextChanged += (_, _) => FillPrice();
+        }
+
+        private void FillPrice()
+        {
+            var match = _catalog.FirstOrDefault(item => string.Equals(
+                item.Name, txtItemName.Text.Trim(), StringComparison.CurrentCultureIgnoreCase));
+
+            if (match != null)
+                numPrice.Value = match.SuggestedPrice;
+            else if (_selectedItem != null)
+                numPrice.Value = 0;
+
+            _selectedItem = match;
         }
     }
 }

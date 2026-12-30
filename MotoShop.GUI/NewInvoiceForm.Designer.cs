@@ -157,7 +157,7 @@
             btnAddLine.TabIndex = 11;
             btnAddLine.Text = "Thêm dòng";
             btnAddLine.UseVisualStyleBackColor = true;
-            btnAddLine.Click += button1_Click;
+            btnAddLine.Click += ButtonAddLine_Click;
             // 
             // dgvLines
             // 
