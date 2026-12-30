@@ -42,6 +42,8 @@
             btnAddLine = new Button();
             dgvLines = new DataGridView();
             btnRemoveLine = new Button();
+            lblTotal = new Label();
+            lblTotalWords = new Label();
             ((System.ComponentModel.ISupportInitialize)numQuantity).BeginInit();
             ((System.ComponentModel.ISupportInitialize)numPrice).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvLines).BeginInit();
@@ -64,7 +66,7 @@
             label1.AutoSize = true;
             label1.Location = new Point(20, 20);
             label1.Name = "label1";
-            label1.Size = new Size(74, 28);
+            label1.Size = new Size(60, 21);
             label1.TabIndex = 1;
             label1.Text = "Biển số";
             // 
@@ -72,7 +74,7 @@
             // 
             textBox1.Location = new Point(20, 50);
             textBox1.Name = "textBox1";
-            textBox1.Size = new Size(200, 34);
+            textBox1.Size = new Size(200, 29);
             textBox1.TabIndex = 2;
             // 
             // label2
@@ -80,7 +82,7 @@
             label2.AutoSize = true;
             label2.Location = new Point(240, 20);
             label2.Name = "label2";
-            label2.Size = new Size(97, 28);
+            label2.Size = new Size(78, 21);
             label2.TabIndex = 3;
             label2.Text = "Tên khách";
             // 
@@ -88,7 +90,7 @@
             // 
             txtCustomer.Location = new Point(240, 50);
             txtCustomer.Name = "txtCustomer";
-            txtCustomer.Size = new Size(300, 34);
+            txtCustomer.Size = new Size(300, 29);
             txtCustomer.TabIndex = 4;
             // 
             // label3
@@ -96,7 +98,7 @@
             label3.AutoSize = true;
             label3.Location = new Point(20, 100);
             label3.Name = "label3";
-            label3.Size = new Size(188, 28);
+            label3.Size = new Size(148, 21);
             label3.TabIndex = 5;
             label3.Text = "Tên phụ tùng / công";
             // 
@@ -104,7 +106,7 @@
             // 
             txtItemName.Location = new Point(20, 130);
             txtItemName.Name = "txtItemName";
-            txtItemName.Size = new Size(320, 34);
+            txtItemName.Size = new Size(320, 29);
             txtItemName.TabIndex = 6;
             // 
             // label4
@@ -112,7 +114,7 @@
             label4.AutoSize = true;
             label4.Location = new Point(360, 100);
             label4.Name = "label4";
-            label4.Size = new Size(92, 28);
+            label4.Size = new Size(73, 21);
             label4.TabIndex = 7;
             label4.Text = "Số lượng";
             // 
@@ -122,7 +124,7 @@
             numQuantity.Maximum = new decimal(new int[] { 1000, 0, 0, 0 });
             numQuantity.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             numQuantity.Name = "numQuantity";
-            numQuantity.Size = new Size(100, 34);
+            numQuantity.Size = new Size(100, 29);
             numQuantity.TabIndex = 8;
             numQuantity.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
@@ -131,7 +133,7 @@
             label5.AutoSize = true;
             label5.Location = new Point(480, 100);
             label5.Name = "label5";
-            label5.Size = new Size(110, 28);
+            label5.Size = new Size(88, 21);
             label5.TabIndex = 9;
             label5.Text = "Đơn giá (đ)";
             // 
@@ -141,7 +143,7 @@
             numPrice.Location = new Point(480, 130);
             numPrice.Maximum = new decimal(new int[] { 100000000, 0, 0, 0 });
             numPrice.Name = "numPrice";
-            numPrice.Size = new Size(180, 34);
+            numPrice.Size = new Size(180, 29);
             numPrice.TabIndex = 10;
             numPrice.ThousandsSeparator = true;
             numPrice.Value = new decimal(new int[] { 1000, 0, 0, 0 });
@@ -162,7 +164,7 @@
             dgvLines.Location = new Point(20, 190);
             dgvLines.Name = "dgvLines";
             dgvLines.RowHeadersWidth = 51;
-            dgvLines.Size = new Size(860, 320);
+            dgvLines.Size = new Size(860, 270);
             dgvLines.TabIndex = 12;
             // 
             // btnRemoveLine
@@ -175,13 +177,34 @@
             btnRemoveLine.UseVisualStyleBackColor = true;
             btnRemoveLine.Click += btnRemoveLine_Click;
             // 
+            // lblTotal
+            // 
+            lblTotal.AutoSize = true;
+            lblTotal.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTotal.Location = new Point(20, 462);
+            lblTotal.Name = "lblTotal";
+            lblTotal.Size = new Size(0, 30);
+            lblTotal.TabIndex = 14;
+            lblTotal.Click += label6_Click;
+            // 
+            // lblTotalWords
+            // 
+            lblTotalWords.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTotalWords.Location = new Point(20, 498);
+            lblTotalWords.Name = "lblTotalWords";
+            lblTotalWords.Size = new Size(860, 28);
+            lblTotalWords.TabIndex = 15;
+            lblTotalWords.Click += lblTotalWords_Click;
+            // 
             // NewInvoiceForm
             // 
             AcceptButton = btnAddLine;
-            AutoScaleDimensions = new SizeF(11F, 28F);
+            AutoScaleDimensions = new SizeF(9F, 21F);
             AutoScaleMode = AutoScaleMode.Font;
             CancelButton = btnBack;
             ClientSize = new Size(1238, 840);
+            Controls.Add(lblTotalWords);
+            Controls.Add(lblTotal);
             Controls.Add(btnRemoveLine);
             Controls.Add(dgvLines);
             Controls.Add(btnAddLine);
@@ -225,5 +248,7 @@
         private Button btnAddLine;
         private DataGridView dgvLines;
         private Button btnRemoveLine;
+        private Label lblTotal;
+        private Label lblTotalWords;
     }
 }
