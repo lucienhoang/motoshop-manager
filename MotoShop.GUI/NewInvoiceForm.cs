@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore.Migrations.Operations;
+using MotoShop.BLL;
 using MotoShop.DTO;
 using System;
 using System.Collections.Generic;
@@ -18,6 +19,8 @@ namespace MotoShop.GUI
         {
             InitializeComponent();
             SetupGrid();
+            _lines.ListChanged += (_, _) => UpdateTotal();
+            UpdateTotal();
         }
 
         private void SetupGrid()
@@ -32,7 +35,7 @@ namespace MotoShop.GUI
             AddColumn("Số lượng", nameof(InvoiceLine.Quantity));
             AddColumn("Đơn giá", nameof(InvoiceLine.UnitPrice), "N0");
 
-            dgvLines.DataSource = _lines;
+            dgvLines.DataSource = _lines; // Kết nối bảng dữ liệu và danh sách dữ liệu
         }
 
         private void AddColumn(string header, string property, string format = "")
@@ -73,6 +76,13 @@ namespace MotoShop.GUI
             txtItemName.Focus();
         }
 
+        private void UpdateTotal()
+        {
+            decimal total = InvoiceCalculator.GetTotal(_lines);
+            lblTotal.Text = $"Tổng tiền: {total:N0} đ";
+            lblTotalWords.Text = $"Bằng chữ: {VietnameseMoney.ToWords(total)}";
+        }
+
         private void btnBack_Click(object sender, EventArgs e)
         {
 
@@ -84,6 +94,16 @@ namespace MotoShop.GUI
             {
                 _lines.Remove(line);
             }
+        }
+
+        private void label6_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblTotalWords_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
