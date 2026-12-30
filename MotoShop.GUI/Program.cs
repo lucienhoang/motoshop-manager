@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace MotoShop.GUI;
 
 static class Program
@@ -8,6 +10,8 @@ static class Program
     [STAThread]
     static void Main()
     {
+        CultureInfo.DefaultThreadCurrentCulture = new CultureInfo("vi-VN");
+        CultureInfo.CurrentCulture = new CultureInfo("vi-VN");
         ApplicationConfiguration.Initialize(); // Thiết lập giao diện mặc định
         Application.Run(new HomeForm()); // Mở cửa sổ và giữ app chạy đến khi đóng cửa sổ
     }    
