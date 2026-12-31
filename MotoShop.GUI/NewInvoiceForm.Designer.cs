@@ -204,7 +204,7 @@
             btnSave.Name = "btnSave";
             btnSave.Size = new Size(160, 50);
             btnSave.TabIndex = 16;
-            btnSave.Text = "Lưu";
+            btnSave.Text = "Lưu và In (F9)";
             btnSave.UseVisualStyleBackColor = true;
             btnSave.Click += btnSave_Click;
             // 

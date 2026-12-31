@@ -8,6 +8,7 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+using System.Diagnostics;
 
 namespace MotoShop.GUI
 {
@@ -134,7 +135,16 @@ namespace MotoShop.GUI
                 return;
             }
 
-            MessageBox.Show($"Đã lưu hóa đơn số {invoice.Id}.");
+            try
+            {
+                InvoicePdf.Create(invoice);
+                InvoicePrinter.Print(InvoicePdf.CreateImages(invoice));
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Đã lưu hóa đơn số {invoice.Id} nhưng không in được: {ex.Message}");
+            }
+
             txtPlate.Clear();
             txtCustomer.Clear();
             _lines.Clear();
