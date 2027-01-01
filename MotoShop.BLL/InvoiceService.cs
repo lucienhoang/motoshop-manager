@@ -10,6 +10,9 @@ namespace MotoShop.BLL
     {
         private readonly InvoiceRepository _repository = new();
 
+        public List<Invoice> Search(string plate, DateTime? date) =>
+            _repository.Search(plate.Trim(), date);
+
         public string? Save(Invoice invoice)
         {
             if (invoice.Lines.Count == 0)
