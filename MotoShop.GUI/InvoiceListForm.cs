@@ -16,6 +16,7 @@ namespace MotoShop.GUI
         public InvoiceListForm()
         {
             InitializeComponent();
+            Theme.Apply(this, btnSearch);
 
             SetupGrid(dgvInvoices);
             AddColumn(dgvInvoices, "Số HĐ", nameof(Invoice.Id));

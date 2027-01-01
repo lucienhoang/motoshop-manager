@@ -18,9 +18,11 @@ namespace MotoShop.GUI
         private readonly BindingList<InvoiceLine> _lines = new();
         private List<CatalogItem> _catalog = new();
         private CatalogItem? _selectedItem;
+        private readonly ListBox _suggestions = new() { Visible = false, Font = new Font("Segoe UI", 16F) };
         public NewInvoiceForm()
         {
             InitializeComponent();
+            Theme.Apply(this, btnSave);
             SetupGrid();
             _lines.ListChanged += (_, _) => UpdateTotal();
             UpdateTotal();
@@ -153,6 +155,21 @@ namespace MotoShop.GUI
 
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
+            if (_suggestions.Visible)
+            {
+                int last = _suggestions.Items.Count - 1;
+                if (keyData == Keys.Down) { _suggestions.SelectedIndex = Math.Min(_suggestions.SelectedIndex + 1, last); return true; }
+                if (keyData == Keys.Up) { _suggestions.SelectedIndex = Math.Max(_suggestions.SelectedIndex - 1, 0); return true; }
+                if (keyData == Keys.Escape) { _suggestions.Hide(); return true; }
+                if (keyData == Keys.Enter && _suggestions.SelectedIndex >= 0) { PickSuggestion(); return true; }
+            }
+
+            if (keyData == Keys.Delete && dgvLines.Focused)
+            {
+                btnRemoveLine.PerformClick();
+                return true;
+            }
+
             if (keyData == Keys.F9)
             {
                 btnSave.PerformClick();
@@ -172,13 +189,41 @@ namespace MotoShop.GUI
                 MessageBox.Show("Không tải được danh mục: " + ex.Message);
             }
 
-            var names = new AutoCompleteStringCollection();
-            names.AddRange(_catalog.Select(item => item.Name).ToArray());
+            _suggestions.Location = new Point(txtItemName.Left, txtItemName.Bottom);
+            _suggestions.Width = txtItemName.Width;
+            _suggestions.DisplayMember = nameof(CatalogItem.Name);
+            Controls.Add(_suggestions);
 
-            txtItemName.AutoCompleteCustomSource = names;
-            txtItemName.AutoCompleteSource = AutoCompleteSource.CustomSource;
-            txtItemName.AutoCompleteMode = AutoCompleteMode.Suggest;
-            txtItemName.TextChanged += (_, _) => FillPrice();
+            txtItemName.TextChanged += (_, _) => { FillPrice(); ShowSuggestions(); };
+            txtItemName.Leave += (_, _) => { if (!_suggestions.Focused) _suggestions.Hide(); };
+            _suggestions.Leave += (_, _) => _suggestions.Hide();
+            _suggestions.Click += (_, _) => PickSuggestion();
+        }
+
+        private void ShowSuggestions()
+        {
+            string text = txtItemName.Text.Trim();
+            var matches = _catalog
+                .Where(item => text != "" && item.Name.Contains(text, StringComparison.CurrentCultureIgnoreCase))
+                .Take(5)
+                .ToList();
+
+            _suggestions.Items.Clear();
+            foreach (var item in matches) _suggestions.Items.Add(item);
+
+            _suggestions.Height = matches.Count * _suggestions.ItemHeight + 6;
+            _suggestions.Visible = matches.Count > 0;
+            _suggestions.BringToFront();
+        }
+
+        private void PickSuggestion()
+        {
+            if (_suggestions.SelectedItem is not CatalogItem item) return;
+
+            txtItemName.Text = item.Name;
+            _suggestions.Hide();
+            numQuantity.Focus();
+            numQuantity.Select(0, numQuantity.Text.Length);
         }
 
         private void FillPrice()

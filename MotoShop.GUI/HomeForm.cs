@@ -7,7 +7,11 @@ public partial class HomeForm : Form
     public HomeForm()
     {
         InitializeComponent();
+        Theme.Apply(this, btnNewInvoice);
         Load += (_, _) => ShowSummary();
+        btnNewInvoice.Text = "Tạo hóa đơn\n(F2)";
+        btnInvoiceList.Text = "Danh sách hóa đơn\n(F3)";
+        btnDashboard.Text = "Thống kê\n(F4)";
     }
 
     private void btnNewInvoice_Click(object sender, EventArgs e)
@@ -47,6 +51,21 @@ public partial class HomeForm : Form
         {
             MessageBox.Show("Không tải được số liệu: " + ex.Message);
         }
+    }
+
+    protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+    {
+        Button? button = keyData switch
+        {
+            Keys.F2 => btnNewInvoice,
+            Keys.F3 => btnInvoiceList,
+            Keys.F4 => btnDashboard,
+            _ => null
+        };
+        if (button == null) return base.ProcessCmdKey(ref msg, keyData);
+
+        button.PerformClick();
+        return true;
     }
 
     private void HomeForm_Load(object sender, EventArgs e)

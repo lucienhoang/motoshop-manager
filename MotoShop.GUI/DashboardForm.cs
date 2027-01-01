@@ -18,6 +18,7 @@ namespace MotoShop.GUI
         public DashboardForm()
         {
             InitializeComponent();
+            Theme.Apply(this);
             Load += (_, _) => ShowData();
         }
 
@@ -41,7 +42,13 @@ namespace MotoShop.GUI
         }
 
         private void AddLabel(string text, int x, int y) =>
-        Controls.Add(new Label { Text = text, Location = new Point(x, y), AutoSize = true });
+             Controls.Add(new Label
+             {
+                 Text = text,
+                 Location = new Point(x, y),
+                 AutoSize = true,
+                 Font = new Font("Segoe UI", 14F, FontStyle.Bold)
+             });
 
         private void AddChart(List<RevenuePoint> points, int y)
         {
