@@ -19,6 +19,7 @@ A simple Windows desktop app for a family motorbike repair shop. For my beloved 
 
 ![New invoice](docs/screenshots/new-invoice.png)
 ![Dashboard](docs/screenshots/dashboard.png)
+![Invoice pdf](docs/screenshots/invoice_pdf.png)
 
 ## Tech Stack
 
