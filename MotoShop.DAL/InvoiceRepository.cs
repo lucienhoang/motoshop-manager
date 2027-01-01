@@ -32,5 +32,11 @@ namespace MotoShop.DAL
 
             return query.OrderByDescending(invoice => invoice.CreatedAt).Take(200).ToList();
         }
+
+        public List<Invoice> GetFrom(DateTime from)
+        {
+            using var db = new AppDbContext();
+            return db.Invoices.Where(invoice => invoice.CreatedAt >= from).ToList();
+        }
     }
 }

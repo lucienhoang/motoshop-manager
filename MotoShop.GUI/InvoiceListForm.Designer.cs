@@ -140,7 +140,7 @@
             Margin = new Padding(4, 3, 4, 3);
             Name = "InvoiceListForm";
             StartPosition = FormStartPosition.CenterParent;
-            Text = "InvoiceListForm";
+            Text = "Danh sách hóa đơn";
             Load += InvoiceListForm_Load;
             ((System.ComponentModel.ISupportInitialize)dgvInvoices).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvLines).EndInit();
