@@ -70,7 +70,7 @@ partial class HomeForm
         lblTodayRevenue.AutoSize = true;
         lblTodayRevenue.Location = new Point(40, 290);
         lblTodayRevenue.Name = "lblTodayRevenue";
-        lblTodayRevenue.Size = new Size(258, 31);
+        lblTodayRevenue.Size = new Size(214, 25);
         lblTodayRevenue.TabIndex = 3;
         lblTodayRevenue.Text = "Doanh thu hôm nay: 0 đ";
         // 
@@ -79,13 +79,13 @@ partial class HomeForm
         lblTodayCount.AutoSize = true;
         lblTodayCount.Location = new Point(40, 340);
         lblTodayCount.Name = "lblTodayCount";
-        lblTodayCount.Size = new Size(247, 31);
+        lblTodayCount.Size = new Size(205, 25);
         lblTodayCount.TabIndex = 4;
         lblTodayCount.Text = "Số hóa đơn hôm nay: 0";
         // 
         // HomeForm
         // 
-        AutoScaleDimensions = new SizeF(13F, 31F);
+        AutoScaleDimensions = new SizeF(10F, 25F);
         AutoScaleMode = AutoScaleMode.Font;
         BackgroundImageLayout = ImageLayout.Center;
         ClientSize = new Size(800, 450);
@@ -100,7 +100,7 @@ partial class HomeForm
         MaximizeBox = false;
         Name = "HomeForm";
         StartPosition = FormStartPosition.CenterScreen;
-        Text = "MotoShop Manager";
+        Text = "Quản lý cửa hàng xe máy";
         Load += HomeForm_Load;
         ResumeLayout(false);
         PerformLayout();

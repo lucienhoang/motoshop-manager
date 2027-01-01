@@ -34,23 +34,25 @@
             // btnBack
             // 
             btnBack.DialogResult = DialogResult.Cancel;
-            btnBack.Location = new Point(0, 0);
+            btnBack.Location = new Point(720, 535);
+            btnBack.Margin = new Padding(3, 2, 3, 2);
             btnBack.Name = "btnBack";
-            btnBack.Size = new Size(94, 29);
+            btnBack.Size = new Size(120, 45);
             btnBack.TabIndex = 0;
             btnBack.Text = "Quay lại";
             btnBack.UseVisualStyleBackColor = true;
             // 
             // DashboardForm
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             CancelButton = btnBack;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(900, 600);
             Controls.Add(btnBack);
+            Margin = new Padding(3, 2, 3, 2);
             Name = "DashboardForm";
             StartPosition = FormStartPosition.CenterParent;
-            Text = "DashboardForm";
+            Text = "Thống kê";
             ResumeLayout(false);
         }
 
