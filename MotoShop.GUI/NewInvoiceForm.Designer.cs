@@ -174,7 +174,7 @@
             btnRemoveLine.Name = "btnRemoveLine";
             btnRemoveLine.Size = new Size(160, 50);
             btnRemoveLine.TabIndex = 13;
-            btnRemoveLine.Text = "Xóa dòng";
+            btnRemoveLine.Text = "Xóa dòng (Del)";
             btnRemoveLine.UseVisualStyleBackColor = true;
             btnRemoveLine.Click += btnRemoveLine_Click;
             // 
@@ -214,7 +214,7 @@
             AutoScaleDimensions = new SizeF(9F, 21F);
             AutoScaleMode = AutoScaleMode.Font;
             CancelButton = btnBack;
-            ClientSize = new Size(1238, 840);
+            ClientSize = new Size(900, 600);
             Controls.Add(btnSave);
             Controls.Add(lblTotalWords);
             Controls.Add(lblTotal);
@@ -233,7 +233,9 @@
             Controls.Add(label1);
             Controls.Add(btnBack);
             Font = new Font("Segoe UI", 12F);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
             Margin = new Padding(4);
+            MaximizeBox = false;
             Name = "NewInvoiceForm";
             StartPosition = FormStartPosition.CenterParent;
             Text = "Tạo hóa đơn";
