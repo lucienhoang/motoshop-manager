@@ -31,5 +31,11 @@ namespace MotoShop.BLL
 
             return new DashboardData(days[^1].Total, months[^1].Total, days, months);
         }
+
+        public (decimal Revenue, int Count) GetTodaySummary()
+        {
+            var invoices = _repository.GetFrom(DateTime.Today);
+            return (invoices.Sum(x => x.Total), invoices.Count);
+        }
     }
 }

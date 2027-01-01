@@ -34,6 +34,7 @@
             // btnBack
             // 
             btnBack.DialogResult = DialogResult.Cancel;
+            btnBack.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnBack.Location = new Point(720, 535);
             btnBack.Margin = new Padding(3, 2, 3, 2);
             btnBack.Name = "btnBack";

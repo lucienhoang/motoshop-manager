@@ -1,3 +1,5 @@
+using MotoShop.BLL;
+
 namespace MotoShop.GUI;
 
 public partial class HomeForm : Form
@@ -5,6 +7,7 @@ public partial class HomeForm : Form
     public HomeForm()
     {
         InitializeComponent();
+        Load += (_, _) => ShowSummary();
     }
 
     private void btnNewInvoice_Click(object sender, EventArgs e)
@@ -27,6 +30,22 @@ public partial class HomeForm : Form
         using (screen)
         {
             screen.ShowDialog(this);
+        }
+
+        ShowSummary();
+    }
+
+    private void ShowSummary()
+    {
+        try
+        {
+            var (revenue, count) = new StatisticsService().GetTodaySummary();
+            lblTodayRevenue.Text = $"Doanh thu hôm nay: {revenue:N0} đ";
+            lblTodayCount.Text = $"Số hóa đơn hôm nay: {count}";
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show("Không tải được số liệu: " + ex.Message);
         }
     }
 
