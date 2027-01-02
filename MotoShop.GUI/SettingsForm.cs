@@ -16,6 +16,11 @@ namespace MotoShop.GUI
         public SettingsForm()
         {
             InitializeComponent();
+            btnCatalog.Click += (_, _) =>
+            {
+                using var form = new CatalogForm();
+                form.ShowDialog(this);
+            };
             Theme.Apply(this, btnSave);
             Load += (_, _) => ShowInfo();
             btnSave.Click += (_, _) => SaveInfo();

@@ -16,5 +16,12 @@ namespace MotoShop.DAL
                 .OrderBy(item => item.Name)
                 .ToList();
         }
+
+        public void Save(CatalogItem item)
+        {
+            using var db = new AppDbContext();
+            db.CatalogItems.Update(item);
+            db.SaveChanges();
+        }
     }
 }

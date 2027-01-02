@@ -10,13 +10,11 @@ A simple Windows desktop app for a family motorbike repair shop. For my beloved 
 - [x] Search and reprint past invoices
 - [x] Revenue dashboard with daily and monthly charts
 - [x] Settings: edit shop name, address, phone number and thank-you message
-
-## Roadmap
-
-- [ ] Settings: add, edit and remove parts and labor in the catalog
+- [x] Settings: add, edit and remove parts and labor in the catalog
 
 ## Screenshots
 
+![Home](docs/screenshots/home.png)
 ![New invoice](docs/screenshots/new-invoice.png)
 ![Dashboard](docs/screenshots/dashboard.png)
 ![Invoice pdf](docs/screenshots/invoice_pdf.png)
