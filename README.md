@@ -9,10 +9,10 @@ A simple Windows desktop app for a family motorbike repair shop. For my beloved 
 - [x] Print preview and A5 PDF invoices
 - [x] Search and reprint past invoices
 - [x] Revenue dashboard with daily and monthly charts
+- [x] Settings: edit shop name, address, phone number and thank-you message
 
 ## Roadmap
 
-- [ ] Settings: edit shop name, address, phone number and thank-you message
 - [ ] Settings: add, edit and remove parts and labor in the catalog
 
 ## Screenshots
@@ -31,7 +31,7 @@ A simple Windows desktop app for a family motorbike repair shop. For my beloved 
 
 1. Install SQL Server Express with the instance name `SQLEXPRESS`.
 2. Download the zip file from Releases and extract it.
-3. Optional: create `shop.txt` next to the app (line 1: shop name, line 2: address and phone).
+3. Open "Cài đặt" to enter your shop information.
 4. Set your printer as the default printer, paper size A5.
 5. Run `MotoShop.GUI.exe`.
 
