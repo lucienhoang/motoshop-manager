@@ -38,6 +38,7 @@
             txtMessage = new TextBox();
             btnSave = new Button();
             btnBack = new Button();
+            btnCatalog = new Button();
             SuspendLayout();
             // 
             // label1
@@ -123,6 +124,15 @@
             btnBack.Text = "Quay lại";
             btnBack.UseVisualStyleBackColor = true;
             // 
+            // btnCatalog
+            // 
+            btnCatalog.Location = new Point(40, 350);
+            btnCatalog.Name = "btnCatalog";
+            btnCatalog.Size = new Size(260, 60);
+            btnCatalog.TabIndex = 10;
+            btnCatalog.Text = "Quản lý danh mục";
+            btnCatalog.UseVisualStyleBackColor = true;
+            // 
             // SettingsForm
             // 
             AcceptButton = btnSave;
@@ -130,6 +140,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             CancelButton = btnBack;
             ClientSize = new Size(800, 450);
+            Controls.Add(btnCatalog);
             Controls.Add(btnBack);
             Controls.Add(btnSave);
             Controls.Add(txtMessage);
@@ -161,5 +172,6 @@
         private TextBox txtMessage;
         private Button btnSave;
         private Button btnBack;
+        private Button btnCatalog;
     }
 }
