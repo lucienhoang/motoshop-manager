@@ -27,7 +27,7 @@ namespace MotoShop.BLL
         private static Document Build(Invoice invoice)
         {
             QuestPDF.Settings.License = LicenseType.Community;
-            var shop = ReadShopInfo();
+            var shop = new ShopInfoService().Get();
 
             return Document.Create(document => document.Page(page =>
             {
@@ -37,8 +37,8 @@ namespace MotoShop.BLL
 
                 page.Header().Column(column =>
                 {
-                    column.Item().AlignCenter().Text(shop[0]).FontSize(16).Bold();
-                    column.Item().AlignCenter().Text(shop[1]);
+                    column.Item().AlignCenter().Text(shop.Name).FontSize(16).Bold();
+                    column.Item().AlignCenter().Text($"Địa chỉ: {shop.Address} - ĐT: {shop.Phone}");
                     column.Item().PaddingTop(10).AlignCenter().Text($"HÓA ĐƠN SỐ {invoice.Id}").Bold();
                     column.Item().Text($"Ngày: {invoice.CreatedAt:dd/MM/yyyy HH:mm}");
                     column.Item().Text($"Biển số: {invoice.PlateNumber}");
@@ -77,15 +77,10 @@ namespace MotoShop.BLL
                     column.Item().Text($"Bằng chữ: {VietnameseMoney.ToWords(invoice.Total)}").Italic();
                 });
 
-                page.Footer().AlignCenter().Text("Cám ơn quý khách!");
+                page.Footer().AlignCenter().Text(shop.ThankYouMessage);
             }));
         }
 
-        private static string[] ReadShopInfo()
-        {
-            string path = Path.Combine(AppContext.BaseDirectory, "shop.txt");
-            string[] lines = File.Exists(path) ? File.ReadAllLines(path) : [];
-            return lines.Length >= 2 ? lines : ["TIỆM SỬA XE", "Địa chỉ: ... - ĐT: ..."];
-        }
+        
     }
 }

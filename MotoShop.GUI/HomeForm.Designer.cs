@@ -33,6 +33,7 @@ partial class HomeForm
         btnDashboard = new Button();
         lblTodayRevenue = new Label();
         lblTodayCount = new Label();
+        btnSettings = new Button();
         SuspendLayout();
         // 
         // btnNewInvoice
@@ -83,12 +84,22 @@ partial class HomeForm
         lblTodayCount.TabIndex = 4;
         lblTodayCount.Text = "Số hóa đơn hôm nay: 0";
         // 
+        // btnSettings
+        // 
+        btnSettings.Location = new Point(580, 360);
+        btnSettings.Name = "btnSettings";
+        btnSettings.Size = new Size(180, 60);
+        btnSettings.TabIndex = 5;
+        btnSettings.Text = "Cài đặt";
+        btnSettings.UseVisualStyleBackColor = true;
+        // 
         // HomeForm
         // 
         AutoScaleDimensions = new SizeF(10F, 25F);
         AutoScaleMode = AutoScaleMode.Font;
         BackgroundImageLayout = ImageLayout.Center;
         ClientSize = new Size(800, 450);
+        Controls.Add(btnSettings);
         Controls.Add(lblTodayCount);
         Controls.Add(lblTodayRevenue);
         Controls.Add(btnDashboard);
@@ -113,4 +124,5 @@ partial class HomeForm
     private Button btnDashboard;
     private Label lblTodayRevenue;
     private Label lblTodayCount;
+    private Button btnSettings;
 }

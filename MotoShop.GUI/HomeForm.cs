@@ -12,6 +12,8 @@ public partial class HomeForm : Form
         btnNewInvoice.Text = "Tạo hóa đơn\n(F2)";
         btnInvoiceList.Text = "Danh sách hóa đơn\n(F3)";
         btnDashboard.Text = "Thống kê\n(F4)";
+        btnSettings.Text = "Cài đặt (F5)";
+        btnSettings.Click += (_, _) => OpenScreen(new SettingsForm());
     }
 
     private void btnNewInvoice_Click(object sender, EventArgs e)
@@ -60,6 +62,7 @@ public partial class HomeForm : Form
             Keys.F2 => btnNewInvoice,
             Keys.F3 => btnInvoiceList,
             Keys.F4 => btnDashboard,
+            Keys.F5 => btnSettings,
             _ => null
         };
         if (button == null) return base.ProcessCmdKey(ref msg, keyData);
